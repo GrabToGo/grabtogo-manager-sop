@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GrabToGo — Manager's Agent Onboarding Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'DM Sans',sans-serif;background:#f0eeeb;color:#111827;line-height:1.65;}
+  .page{max-width:820px;margin:0 auto;background:#fff;min-height:100vh;}
+
+  /* TOPBAR */
+  .topbar{background:#e04629;color:#fff;padding:12px 40px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 2px 16px rgba(224,70,41,.28);}
+  .tl{width:30px;height:30px;background:rgba(255,255,255,.2);border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;}
+  .tt{font-size:14px;font-weight:600;flex:1;}
+  .tg{font-size:11px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:2px 10px;}
+
+  /* HERO */
+  .hero{background:linear-gradient(130deg,#111,#1f2937);padding:44px 52px;color:#fff;position:relative;overflow:hidden;}
+  .hero::after{content:'';position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:rgba(224,70,41,.12);}
+  .hero-eye{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:12px;}
+  .hero h1{font-size:28px;font-weight:800;line-height:1.2;margin-bottom:10px;}
+  .hero h1 span{color:#e04629;}
+  .hero p{font-size:14px;color:rgba(255,255,255,.6);max-width:520px;line-height:1.7;}
+  .hero-meta{display:flex;gap:28px;margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);flex-wrap:wrap;}
+  .hero-meta div strong{display:block;font-size:15px;font-weight:700;color:#fff;}
+  .hero-meta div span{font-size:12px;color:rgba(255,255,255,.5);}
+
+  .body{padding:0;}
+
+  /* JOURNEY OVERVIEW */
+  .journey{padding:32px 52px;border-bottom:1px solid #F3F4F6;}
+  .journey-title{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9CA3AF;margin-bottom:16px;}
+  .journey-flow{display:flex;flex-direction:column;gap:0;}
+  .jstep{display:flex;gap:14px;align-items:flex-start;}
+  .jstep-left{display:flex;flex-direction:column;align-items:center;}
+  .jstep-dot{width:32px;height:32px;border-radius:50%;background:#e04629;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;}
+  .jstep-line{width:2px;flex:1;min-height:18px;background:#fce7df;}
+  .jstep-text{padding-bottom:14px;padding-top:5px;}
+  .jstep-text .jt{font-size:14px;font-weight:600;color:#111;}
+  .jstep-text .jd{font-size:12px;color:#9CA3AF;}
+
+  /* STAGE */
+  .stage{padding:36px 52px;border-bottom:1px solid #F3F4F6;}
+  .stage-header{display:flex;align-items:center;gap:16px;margin-bottom:20px;}
+  .stage-num{width:42px;height:42px;background:#e04629;color:#fff;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;flex-shrink:0;}
+  .stage-head-text .label{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#e04629;margin-bottom:2px;}
+  .stage-head-text h2{font-size:20px;font-weight:800;color:#111;}
+  .stage-intro{font-size:14px;color:#6B7280;margin-bottom:20px;line-height:1.7;}
+
+  /* steps */
+  ol.steps{list-style:none;counter-reset:step;display:flex;flex-direction:column;gap:12px;padding:0;}
+  ol.steps li{counter-increment:step;display:flex;gap:14px;align-items:flex-start;}
+  ol.steps li::before{content:counter(step);width:26px;height:26px;background:#fdf1ee;color:#e04629;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;margin-top:1px;}
+  ol.steps li .stext{font-size:14px;color:#374151;line-height:1.6;flex:1;}
+  ol.steps li .stext strong{color:#111;font-weight:600;}
+  .substep{font-size:13px;color:#6B7280;margin-top:4px;display:block;padding-left:2px;}
+
+  /* credential / link box */
+  .cred-box{background:#F9FAFB;border:0.5px solid #E5E7EB;border-radius:10px;padding:14px 16px;margin:10px 0;font-family:'DM Mono',monospace;font-size:13px;}
+  .cred-box .cred-label{font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#9CA3AF;margin-bottom:6px;}
+  .cred-row{display:flex;gap:8px;margin:3px 0;align-items:baseline;flex-wrap:wrap;}
+  .cred-key{color:#9CA3AF;min-width:80px;font-family:'DM Sans',sans-serif;font-size:12px;}
+  .cred-val{color:#111;font-weight:500;word-break:break-all;}
+  .link-pill{display:inline-block;background:#fdf1ee;color:#e04629;border-radius:6px;padding:3px 10px;font-size:12px;font-weight:600;font-family:'DM Mono',monospace;word-break:break-all;}
+
+  /* callouts */
+  .co{border-radius:10px;padding:12px 16px;display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:13px;line-height:1.55;}
+  .co.tip{background:#f0fdf4;color:#166534;border-left:3px solid #16a34a;}
+  .co.warn{background:#fffbeb;color:#92400e;border-left:3px solid #d97706;}
+  .co.danger{background:#fef2f2;color:#991b1b;border-left:3px solid #dc2626;}
+  .co.info{background:#eff6ff;color:#1e40af;border-left:3px solid #2563eb;}
+  .co .ci{font-size:15px;flex-shrink:0;margin-top:1px;}
+
+  /* link button */
+  .link-btn{display:inline-flex;align-items:center;gap:8px;background:#e04629;color:#fff;text-decoration:none;padding:9px 16px;border-radius:8px;font-size:13px;font-weight:600;margin:6px 0;}
+  .link-btn.dark{background:#111;}
+  .link-btn.slack{background:#4A154B;}
+  .link-btn.jibble{background:#0d9488;}
+
+  /* checklist */
+  .checklist{list-style:none;display:flex;flex-direction:column;gap:8px;padding:0;}
+  .checklist li{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:#374151;}
+  .cb{width:18px;height:18px;border:1.5px solid #D1D5DB;border-radius:5px;flex-shrink:0;margin-top:2px;}
+
+  .footer{text-align:center;padding:24px 52px;font-size:12px;color:#9CA3AF;border-top:1px solid #F3F4F6;}
+
+  @media(max-width:600px){
+    .hero,.stage,.journey{padding:24px 20px;}
+    .topbar{padding:10px 16px;}
+    .tg{display:none;}
+    .hero h1{font-size:22px;}
+    .stage-head-text h2{font-size:17px;}
+  }
+  @media print{.topbar{position:static;}.stage{break-inside:avoid;}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="topbar">
+  <div class="tl">G</div>
+  <div class="tt">GrabToGo — Manager's Agent Onboarding Guide</div>
+  <div class="tg">Internal · Managers Only · May 2026</div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eye">Internal Process — Managers Only</div>
+  <h1>How to Onboard a New <span>Field Agent</span></h1>
+  <p>The complete step-by-step process every manager follows when bringing a new associate onto the GrabToGo team — from introduction through contract, tools, and app access.</p>
+  <div class="hero-meta">
+    <div><strong>6 Stages</strong><span>Intro to full access</span></div>
+    <div><strong>~30 min</strong><span>Per associate</span></div>
+    <div><strong>4 Tools</strong><span>Zoho, Slack, Jibble, App</span></div>
+  </div>
+</div>
+
+<div class="body">
+
+  <!-- JOURNEY OVERVIEW -->
+  <div class="journey">
+    <div class="journey-title">The 6-Stage Onboarding Journey</div>
+    <div class="journey-flow">
+      <div class="jstep">
+        <div class="jstep-left"><div class="jstep-dot">1</div><div class="jstep-line"></div></div>
+        <div class="jstep-text"><div class="jt">Introduce GrabToGo</div><div class="jd">Walk them through the SOP and explain the company</div></div>
+      </div>
+      <div class="jstep">
+        <div class="jstep-left"><div class="jstep-dot">2</div><div class="jstep-line"></div></div>
+        <div class="jstep-text"><div class="jt">Sign the Contract</div><div class="jd">Create and send the agreement via Zoho Sign</div></div>
+      </div>
+      <div class="jstep">
+        <div class="jstep-left"><div class="jstep-dot">3</div><div class="jstep-line"></div></div>
+        <div class="jstep-text"><div class="jt">Add to Slack</div><div class="jd">Invite them to the team workspace</div></div>
+      </div>
+      <div class="jstep">
+        <div class="jstep-left"><div class="jstep-dot">4</div><div class="jstep-line"></div></div>
+        <div class="jstep-text"><div class="jt">Invite to Jibble</div><div class="jd">Set up attendance and time tracking</div></div>
+      </div>
+      <div class="jstep">
+        <div class="jstep-left"><div class="jstep-dot">5</div><div class="jstep-line"></div></div>
+        <div class="jstep-text"><div class="jt">Give App Access</div><div class="jd">Deploy the hub and share the install link</div></div>
+      </div>
+      <div class="jstep">
+        <div class="jstep-left"><div class="jstep-dot" style="background:#16a34a;">✓</div></div>
+        <div class="jstep-text"><div class="jt">Agent Ready</div><div class="jd">Fully onboarded and ready for the field</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ STAGE 1 ══════════════ -->
+  <div class="stage">
+    <div class="stage-header">
+      <div class="stage-num">1</div>
+      <div class="stage-head-text">
+        <div class="label">Stage 1</div>
+        <h2>Introduce GrabToGo through the SOP</h2>
+      </div>
+    </div>
+    <div class="stage-intro">Before anything else, the associate needs to understand what GrabToGo is and how the vendor onboarding process works. Walk them through the official SOP.</div>
+    <ol class="steps">
+      <li><div class="stext">Sit down with the associate (in person or over a call) and open the <strong>GrabToGo Vendor Onboarding SOP</strong>.</div></li>
+      <li><div class="stext">Explain <strong>what GrabToGo is</strong> — a hyperlocal offer discovery platform that brings local shops online, promotes their business, and showcases their offers to nearby customers.</div></li>
+      <li><div class="stext">Walk them through the <strong>full vendor onboarding flow</strong> using the SOP: how to register a vendor, pin location, upload documents, collect the fee, and help with activation and subscription.
+        <span class="substep">Take your time here — a confident agent who understands the full process will perform far better in the field.</span>
+      </div></li>
+      <li><div class="stext">Answer any questions they have about the role, the app, and what's expected of them.</div></li>
+    </ol>
+    <div class="co tip">
+      <div class="ci">✓</div>
+      <div><strong>Tip:</strong> Share the SOP link with them so they can refer back to it anytime. They'll also get it inside the app in Stage 5, but early access helps them prepare.</div>
+    </div>
+  </div>
+
+  <!-- ══════════════ STAGE 2 ══════════════ -->
+  <div class="stage">
+    <div class="stage-header">
+      <div class="stage-num">2</div>
+      <div class="stage-head-text">
+        <div class="label">Stage 2</div>
+        <h2>Create & Send the Contract (Zoho Sign)</h2>
+      </div>
+    </div>
+    <div class="stage-intro">Every associate signs a contract before starting. We use a standard Google Docs template and send it for e-signature through Zoho Sign.</div>
+
+    <p style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#e04629;margin-bottom:10px;">Part A — Prepare the contract document</p>
+    <ol class="steps">
+      <li><div class="stext">Open the <strong>contract template</strong> in Google Docs. Go to <strong>File → Make a copy</strong> and rename the copy as the <strong>associate's name</strong>.</div></li>
+      <li><div class="stext">Fill in all the <strong>blanks highlighted in yellow</strong> with the associate's details.</div></li>
+      <li><div class="stext"><strong>Change the colour</strong> of the filled-in text from yellow back to black (so it doesn't show as highlighted in the final document).</div></li>
+      <li><div class="stext">Download the completed document as a <strong>PDF</strong> (File → Download → PDF Document).</div></li>
+    </ol>
+
+    <div class="co warn">
+      <div class="ci">⚠</div>
+      <div><strong>Don't forget:</strong> Always change the yellow highlight colour to black before downloading. A contract with yellow highlights looks unprofessional and unfinished.</div>
+    </div>
+
+    <p style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#e04629;margin:20px 0 10px;">Part B — Send for signature via Zoho Sign</p>
+
+    <div class="cred-box">
+      <div class="cred-label">Zoho Sign Login Credentials</div>
+      <div class="cred-row"><span class="cred-key">Email</span><span class="cred-val">shoaibrahman1190@gmail.com</span></div>
+      <div class="cred-row"><span class="cred-key">Password</span><span class="cred-val">Grabtogo@2025</span></div>
+    </div>
+
+    <ol class="steps">
+      <li><div class="stext">Log in to <strong>Zoho Sign</strong> using the credentials above.</div></li>
+      <li><div class="stext">Click <strong>"Send for Signature"</strong>.</div></li>
+      <li><div class="stext"><strong>Upload the PDF</strong> you created. Fill in:
+        <span class="substep">• <strong>Document name</strong> → the associate's name<br>• <strong>Email</strong> → the associate's email address, with their name<br>• Keep all other settings the same</span>
+        Then click <strong>Continue</strong>.</div></li>
+      <li><div class="stext">On the next page, <strong>cross-check all details</strong>. Under the <strong>"AUTHORIZATION"</strong> section, place these standard fields:
+        <span class="substep">• <strong>Full Name</strong><br>• <strong>Signature</strong><br>• <strong>Date</strong></span>
+      </div></li>
+      <li><div class="stext">Make sure the <strong>Recipient is the associate</strong> and their name appears in <strong>green</strong> (this confirms the fields are assigned to them, not to you).</div></li>
+      <li><div class="stext">Cross-check everything one final time, then click <strong>SEND</strong>.</div></li>
+    </ol>
+
+    <div class="co danger">
+      <div class="ci">✕</div>
+      <div><strong>Critical check:</strong> The recipient's name MUST be in green before sending. If it's a different colour, the signature fields are assigned to the wrong person and the associate won't be able to sign.</div>
+    </div>
+    <div class="co info">
+      <div class="ci">ℹ</div>
+      <div>The associate receives an email from Zoho Sign to sign the contract. Wait for confirmation that they've signed before moving to the next stages.</div>
+    </div>
+  </div>
+
+  <!-- ══════════════ STAGE 3 ══════════════ -->
+  <div class="stage">
+    <div class="stage-header">
+      <div class="stage-num">3</div>
+      <div class="stage-head-text">
+        <div class="label">Stage 3</div>
+        <h2>Add the Associate to Slack</h2>
+      </div>
+    </div>
+    <div class="stage-intro">Slack is our team communication hub. Add every new associate so they receive updates, alerts, and can coordinate with the team.</div>
+    <ol class="steps">
+      <li><div class="stext">Share the <strong>Slack invite link</strong> with the associate (via WhatsApp or email):</div></li>
+    </ol>
+    <a class="link-btn slack" href="https://join.slack.com/t/grabtogogroup/shared_invite/zt-40qk81gyr-46EIfBptNo0T~nEodc2Hmg" target="_blank" rel="noopener">💬 Join GrabToGo Slack →</a>
+    <div class="cred-box">
+      <div class="cred-label">Slack Invite Link</div>
+      <span class="link-pill">https://join.slack.com/t/grabtogogroup/shared_invite/zt-40qk81gyr-46EIfBptNo0T~nEodc2Hmg</span>
+    </div>
+    <ol class="steps" start="2" style="counter-reset:step 1;">
+      <li><div class="stext">Ask them to <strong>tap the link, download the Slack app</strong> (if they don't have it), and join the workspace.</div></li>
+      <li><div class="stext">Confirm they've joined by checking the member list, and welcome them in the channel.</div></li>
+    </ol>
+    <div class="co tip">
+      <div class="ci">✓</div>
+      <div><strong>Tip:</strong> Ask them to turn on Slack notifications so they don't miss onboarding alerts and team updates.</div>
+    </div>
+  </div>
+
+  <!-- ══════════════ STAGE 4 ══════════════ -->
+  <div class="stage">
+    <div class="stage-header">
+      <div class="stage-num">4</div>
+      <div class="stage-head-text">
+        <div class="label">Stage 4</div>
+        <h2>Invite the Associate to Jibble</h2>
+      </div>
+    </div>
+    <div class="stage-intro">Jibble is our attendance and time-tracking tool. Associates clock in and out so we can track field hours and attendance.</div>
+    <ol class="steps">
+      <li><div class="stext">Share the <strong>Jibble quick-join link</strong> with the associate:</div></li>
+    </ol>
+    <a class="link-btn jibble" href="https://www.jibble.io/quick-join?magicLinkId=e67c280b-5930-42fc-9d6b-5d293ca7195b" target="_blank" rel="noopener">⏱ Join GrabToGo Jibble →</a>
+    <div class="cred-box">
+      <div class="cred-label">Jibble Quick-Join Link</div>
+      <span class="link-pill">https://www.jibble.io/quick-join?magicLinkId=e67c280b-5930-42fc-9d6b-5d293ca7195b</span>
+    </div>
+    <ol class="steps" start="2" style="counter-reset:step 1;">
+      <li><div class="stext">Ask them to <strong>tap the link, download the Jibble app</strong>, and complete their profile setup.</div></li>
+      <li><div class="stext">Show them <strong>how to clock in and clock out</strong> at the start and end of their work day.</div></li>
+      <li><div class="stext">Confirm they appear in your Jibble team list.</div></li>
+    </ol>
+    <div class="co info">
+      <div class="ci">ℹ</div>
+      <div>Jibble captures GPS location on clock-in, so make sure associates allow location permission when prompted.</div>
+    </div>
+  </div>
+
+  <!-- ══════════════ STAGE 5 ══════════════ -->
+  <div class="stage">
+    <div class="stage-header">
+      <div class="stage-num">5</div>
+      <div class="stage-head-text">
+        <div class="label">Stage 5</div>
+        <h2>Give Access to the GrabToGo Associate Hub App</h2>
+      </div>
+    </div>
+    <div class="stage-intro">The Associate Hub is the app we built that contains the onboarding form and SOP. You'll deploy it on Netlify (one-time setup), then share the link for associates to install on their phones.</div>
+
+    <p style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#e04629;margin-bottom:10px;">Part A — Deploy the app on Netlify (one-time)</p>
+    <ol class="steps">
+      <li><div class="stext">Open the <strong>app files folder</strong> in Google Drive:</div></li>
+    </ol>
+    <a class="link-btn dark" href="https://drive.google.com/drive/folders/1bX4D57NRik_KENmawgLMhi7idtXPwz6k?usp=sharing" target="_blank" rel="noopener">📁 Open App Files (Drive) →</a>
+    <ol class="steps" start="2" style="counter-reset:step 1;">
+      <li><div class="stext"><strong>Download the entire folder</strong> from Drive to your computer (it contains index.html, manifest.json, sw.js, and the icon files).</div></li>
+      <li><div class="stext">Go to <span class="link-pill">app.netlify.com/drop</span> in your browser.</div></li>
+      <li><div class="stext"><strong>Drag the whole folder</strong> onto the Netlify Drop page (drag the folder itself, not the individual files).</div></li>
+      <li><div class="stext">Netlify gives you a <strong>live link</strong> (e.g. <span class="link-pill">grabtogo-hub.netlify.app</span>). This is the app link you'll share with all associates.</div></li>
+    </ol>
+    <div class="co tip">
+      <div class="ci">✓</div>
+      <div><strong>You only do Part A once.</strong> The same Netlify link works for every associate — you don't need to redeploy for each person. Save the link somewhere handy.</div>
+    </div>
+
+    <p style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#e04629;margin:20px 0 10px;">Part B — Share the app with the associate & help them install</p>
+    <ol class="steps">
+      <li><div class="stext">Send the associate the <strong>Netlify app link</strong> and the <strong>password</strong> (if you've set one).</div></li>
+    </ol>
+    <div class="cred-box">
+      <div class="cred-label">What to share with the associate</div>
+      <div class="cred-row"><span class="cred-key">App Link</span><span class="cred-val">[your-netlify-link].netlify.app</span></div>
+      <div class="cred-row"><span class="cred-key">Password</span><span class="cred-val">[your app password, if set]</span></div>
+    </div>
+    <ol class="steps" start="2" style="counter-reset:step 1;">
+      <li><div class="stext">Ask the associate to <strong>open the link on their phone's browser</strong> (Chrome on Android, Safari on iPhone).</div></li>
+      <li><div class="stext"><strong>Important — the install button only appears after the page is downloaded/saved.</strong> Tell the associate to:
+        <span class="substep"><strong>On Android (Chrome):</strong> Tap the ⋮ menu (top right) → tap <strong>"Add to Home screen"</strong> or <strong>"Install app"</strong>. If the install option doesn't show immediately, tap the ⋮ menu → <strong>"Download"</strong> or reload the page once, then the install option appears.</span>
+        <span class="substep"><strong>On iPhone (Safari):</strong> Tap the <strong>Share</strong> button (square with up arrow) at the bottom → scroll down → tap <strong>"Add to Home Screen"</strong> → tap <strong>"Add"</strong>.</span>
+      </div></li>
+      <li><div class="stext">Once installed, the <strong>GrabToGo Hub icon</strong> appears on their home screen. They open it like any app — it has the onboarding form and the SOP inside.</div></li>
+      <li><div class="stext">Ask them to <strong>open the app and confirm</strong> both the onboarding form and the SOP load correctly.</div></li>
+    </ol>
+
+    <div class="co warn">
+      <div class="ci">⚠</div>
+      <div><strong>If the install button doesn't appear:</strong> The page may need to be fully loaded/saved first. Ask the associate to refresh the page once, or use the browser menu's "Add to Home screen" option directly. On some phones the automatic install prompt only shows after the page has been opened once and reloaded.</div>
+    </div>
+    <div class="co info">
+      <div class="ci">ℹ</div>
+      <div>The app works on any phone without going through the Play Store or App Store. It installs directly from the browser — no approvals, no downloads from a store.</div>
+    </div>
+  </div>
+
+  <!-- ══════════════ STAGE 6 — CHECKLIST ══════════════ -->
+  <div class="stage">
+    <div class="stage-header">
+      <div class="stage-num" style="background:#16a34a;">✓</div>
+      <div class="stage-head-text">
+        <div class="label" style="color:#16a34a;">Final Check</div>
+        <h2>Onboarding Completion Checklist</h2>
+      </div>
+    </div>
+    <div class="stage-intro">Before considering an associate fully onboarded, confirm every item below is complete.</div>
+    <ul class="checklist">
+      <li><div class="cb"></div>Walked the associate through the GrabToGo SOP and explained the company & role</li>
+      <li><div class="cb"></div>Made a copy of the contract template, renamed it, and filled all yellow blanks</li>
+      <li><div class="cb"></div>Changed text colour from yellow to black and downloaded as PDF</li>
+      <li><div class="cb"></div>Sent the contract via Zoho Sign with Full Name, Signature & Date fields assigned to the associate (name in green)</li>
+      <li><div class="cb"></div>Associate has signed the contract (confirmation received from Zoho Sign)</li>
+      <li><div class="cb"></div>Associate has joined the GrabToGo Slack workspace</li>
+      <li><div class="cb"></div>Associate has joined Jibble and knows how to clock in/out</li>
+      <li><div class="cb"></div>Associate has the Netlify app link and password</li>
+      <li><div class="cb"></div>Associate has installed the Hub app on their phone home screen</li>
+      <li><div class="cb"></div>Associate confirmed the onboarding form and SOP both work inside the app</li>
+    </ul>
+    <div class="co tip" style="margin-top:18px;">
+      <div class="ci">✓</div>
+      <div><strong>All ticked?</strong> The associate is fully onboarded and ready for the field. Welcome them to the team!</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  GrabToGo Manager's Agent Onboarding Guide · Internal Use Only · May 2026
+</div>
+
+</div>
+</body>
+</html>
